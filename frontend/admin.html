@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Campus Events</h2>
+            <p>Admin Portal</p>
+            <button class="active" onclick="loadSectionAdmin('dashboard')">Dashboard</button>
+            <button onclick="loadSectionAdmin('events')">Events</button>
+            <button onclick="loadSectionAdmin('students')">Students</button>
+            <button onclick="toggleCreateForm()">Create Event</button>
+            <button onclick="loadSectionAdmin('settings')">Settings</button>
+        </div>
+        <div class="main">
+            <div class="header">
+                <h1>Campus Events</h1>
+                <div>
+                    <span>Admin</span>
+                </div>
+            </div>
+            <div id="content">
+                <section id="dashboard">
+                    <div class="card">
+                        <h2>Admin Dashboard</h2>
+                        <p>Welcome back! Here's what's happening.</p>
+                        <button onclick="toggleCreateForm()" style="background: #7c3aed; color: white;">+ Create Event</button>
+                    </div>
+                    <div id="stats-grid" class="stats-grid"></div>
+                    <div class="card">
+                        <h3>Recent Events</h3>
+                        <div id="recent-events"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Event Types Distribution</h3>
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <button onclick="toggleCreateForm()">Create New Event</button>
+                        <button onclick="loadAllRegistrations()">View All Registrations</button>
+                        <button onclick="generateReports()">Generate Reports</button>
+                    </div>
+                    <div id="create-form" style="display:none;">
+                        <h3>Create Event Form</h3>
+                        <form id="event-form">
+                            <input type="text" id="name" placeholder="Name" required>
+                            <input type="text" id="description" placeholder="Description" required>
+                            <input type="text" id="type" placeholder="Type" required>
+                            <input type="number" id="college_id" placeholder="College ID" value="1" required>
+                            <input type="text" id="date" placeholder="Date (YYYY-MM-DD)" required>
+                            <input type="text" id="time" placeholder="Time" required>
+                            <input type="text" id="location" placeholder="Location" required>
+                            <input type="number" id="capacity" placeholder="Capacity" value="50" required>
+                            <button type="button" onclick="createEvent()">Submit</button>
+                        </form>
+                    </div>
+                    <div id="reports-section" style="display:none;">
+                        <h3>Generated Reports</h3>
+                        <div id="reports-output"></div>
+                    </div>
+                    <div id="registrations-view" style="display:none;">
+                        <h3>All Registrations</h3>
+                        <div id="all-regs-list"></div>
+                    </div>
+                </section>
+                <!-- Other sections placeholders -->
+                <section id="events" style="display:none;">
+                    <h2>Events</h2>
+                    <div id="events-list-admin"></div>
+                </section>
+                <section id="students" style="display:none;">
+                    <h2>Students</h2>
+                    <div id="students-list"></div>
+                </section>
+                <section id="settings" style="display:none;">
+                    <h2>Settings</h2>
+                    <p>Placeholder</p>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script>
+        fetch(API_BASE + '/seed_sample_data', {method: 'POST'}).then(() => loadSectionAdmin('dashboard'));
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Events Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Campus Events</h2>
+            <p id="role-label">Student Portal</p>
+            <button class="active" onclick="loadSection('browse')">Browse Events</button>
+            <button onclick="loadSection('my-events')">My Events</button>
+            <button onclick="loadSection('profile')">Profile</button>
+            <button onclick="loadSection('dashboard')" style="display:none;" class="admin-only">Dashboard</button>
+            <button onclick="loadSection('events')" style="display:none;" class="admin-only">Events</button>
+            <button onclick="loadSection('students')" style="display:none;" class="admin-only">Students</button>
+            <button onclick="toggleCreateForm()" style="display:none;" class="admin-only">+ Create Event</button>
+            <button onclick="loadSection('settings')" style="display:none;" class="admin-only">Settings</button>
+        </div>
+        <div class="main">
+            <div class="header">
+                <h1>Campus Events</h1>
+                <div class="role-switch">
+                    <button id="student-btn" class="active" onclick="switchRole('student')">Student</button>
+                    <button id="admin-btn" onclick="switchRole('admin')">Admin</button>
+                </div>
+                <select id="student-select" onchange="setStudentId(this.value)">
+                    <option>Select Student</option>
+                </select>
+            </div>
+            <div id="content">
+                <section id="browse">
+                    <div class="card">
+                        <h2>Discover Events</h2>
+                        <p>Find and register for exciting campus events.</p>
+                        <input type="text" id="search" placeholder="Search events..." oninput="filterEvents()">
+                        <div class="filters" id="filters"></div>
+                    </div>
+                    <div id="events-list" class="stats-grid"></div>
+                </section>
+                <section id="my-events" style="display:none;">
+                    <h2>My Events</h2>
+                    <div id="my-registrations"></div>
+                </section>
+                <section id="profile" style="display:none;">
+                    <h2>Profile</h2>
+                    <div id="participation-report"></div>
+                </section>
+                <section id="dashboard" style="display:none;">
+                    <div class="card">
+                        <h2>Admin Dashboard</h2>
+                        <p>Welcome back! Here's what's happening.</p>
+                        <button onclick="toggleCreateForm()" class="btn-primary">+ Create Event</button>
+                    </div>
+                    <div id="stats-grid" class="stats-grid"></div>
+                    <div class="card">
+                        <h3>Recent Events</h3>
+                        <div id="recent-events"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Event Types Distribution</h3>
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3>Quick Actions</h3>
+                        <button onclick="toggleCreateForm()" class="btn-primary">Create New Event</button>
+                        <button onclick="loadAllRegistrations()" class="btn-secondary">View All Registrations</button>
+                        <button onclick="generateReports()" class="btn-secondary">Generate Reports</button>
+                    </div>
+                    <div id="create-form" style="display:none;">
+                        <h3>Create Event Form</h3>
+                        <form id="event-form">
+                            <input type="text" id="name" placeholder="Name" required>
+                            <input type="text" id="description" placeholder="Description" required>
+                            <input type="text" id="type" placeholder="Type" required>
+                            <input type="number" id="college_id" placeholder="College ID" value="1" required>
+                            <input type="text" id="date" placeholder="Date (YYYY-MM-DD)" required>
+                            <input type="text" id="time" placeholder="Time" required>
+                            <input type="text" id="location" placeholder="Location" required>
+                            <input type="number" id="capacity" placeholder="Capacity" value="50" required>
+                            <button type="button" onclick="createEvent()" class="btn-primary">Submit</button>
+                        </form>
+                    </div>
+                    <div id="reports-section" style="display:none;">
+                        <h3>Generated Reports</h3>
+                        <div id="reports-output"></div>
+                    </div>
+                    <div id="registrations-view" style="display:none;">
+                        <h3>All Registrations</h3>
+                        <div id="all-regs-list"></div>
+                    </div>
+                </section>
+                <section id="events" style="display:none;">
+                    <h2>Events</h2>
+                    <div id="events-list-admin"></div>
+                </section>
+                <section id="students" style="display:none;">
+                    <h2>Students</h2>
+                    <div id="students-list"></div>
+                </section>
+                <section id="settings" style="display:none;">
+                    <h2>Settings</h2>
+                    <p>Placeholder</p>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script>
+        let currentRole = 'student';
+        let currentStudentId = 1;  // Default
+        fetch('http://127.0.0.1:5000/seed_sample_data', {method: 'POST'}).then(() => {
+            loadStudents();
+            loadSection('browse');
+        });
+    </script>
+</body>
+</html>

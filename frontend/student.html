@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Campus Events</h2>
+            <p>Student Portal</p>
+            <button class="active" onclick="loadSection('browse')">Browse Events</button>
+            <button onclick="loadSection('my-events')">My Events</button>
+            <button onclick="loadSection('profile')">Profile</button>
+        </div>
+        <div class="main">
+            <div class="header">
+                <h1>Campus Events</h1>
+                <select id="student-select" onchange="setStudentId(this.value)">
+                    <option>Select Student</option>
+                </select>
+                <div>
+                    <span>Student</span>
+                    <select><option>Admin</option></select>
+                </div>
+            </div>
+            <div id="content">
+                <section id="browse">
+                    <div class="card">
+                        <h2>Discover Events</h2>
+                        <p>Find and register for exciting campus events.</p>
+                        <input type="text" id="search" placeholder="Search events..." oninput="filterEvents()">
+                        <div class="filters" id="filters"></div>
+                    </div>
+                    <div id="events-list" class="stats-grid"></div>
+                </section>
+                <section id="my-events" style="display:none;">
+                    <h2>My Events</h2>
+                    <div id="my-registrations"></div>
+                </section>
+                <section id="profile" style="display:none;">
+                    <h2>Profile</h2>
+                    <div id="participation-report"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <script>
+        let currentStudentId = 1;  // Default
+        function setStudentId(id) { currentStudentId = parseInt(id); loadSection(document.querySelector('.sidebar button.active').getAttribute('onclick').match(/'(.*)'/)[1]); }
+        fetch(API_BASE + '/seed_sample_data', {method: 'POST'}).then(() => {
+            loadStudents();
+            loadSection('browse');
+        });
+    </script>
+</body>
+</html>
